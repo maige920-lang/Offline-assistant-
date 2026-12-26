@@ -1,0 +1,19 @@
+name: Build Offline Assistant APK
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: current
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v7
+        with:
+          name: offline-assistant-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
